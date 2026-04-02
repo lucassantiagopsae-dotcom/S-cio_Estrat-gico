@@ -1018,6 +1018,10 @@
         }
 
         @media (max-width: 768px) {
+            .hero-photo {
+                object-position: center top;
+            }
+
             .hero-content {
                 padding: 0 24px;
             }
@@ -1059,8 +1063,11 @@
     <main>
         <!-- HERO -->
         <section class="hero">
-            <img class="hero-photo" src="assets/socio-estrategico-rugido-hero.webp"
-                alt="Sócio Estratégico Rugido - Planejamento e Estratégia Timeline">
+            <picture>
+                <source media="(max-width: 768px)" srcset="assets/background_hero_socio_estrategico_mobile.webp">
+                <img class="hero-photo" src="assets/socio-estrategico-rugido-hero.webp"
+                    alt="Sócio Estratégico Rugido - Planejamento e Estratégia Timeline">
+            </picture>
             <div class="hero-photo-overlay"></div>
 
             <div class="hero-content">
