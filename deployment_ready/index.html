@@ -347,46 +347,59 @@
 
         .week-grid {
             display: flex;
-            gap: 6px;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 24px; /* for glow/scroll */
         }
+        
+        .week-grid::-webkit-scrollbar { display: none; } /* Hide scrollbar for aesthetics */
 
         .week-item {
             flex: 1;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 3px;
+            aspect-ratio: 1;
+            min-width: 48px; /* ensures they don't crush too much on small screens */
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
             transition: all 0.3s ease;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--cinza-claro);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(16px, 2vw, 24px);
+        }
+
+        .item-icon {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 4px;
+            font-family: sans-serif;
         }
 
         .week-item.done {
-            background: var(--verde-medio);
+            background: rgba(39, 107, 56, 0.9); /* verde */
+            border-color: rgba(39, 107, 56, 1);
+            color: white;
         }
 
         .week-item.current {
-            height: 10px;
-            background: var(--ouro);
-            box-shadow: 0 0 15px var(--ouro);
-            border-radius: 5px;
-            margin-top: -2px;
-        }
-
-        .week-tooltip {
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            margin-bottom: 10px;
-            font-size: 10px;
-            font-weight: 600;
+            background: rgba(200, 168, 75, 0.4);
+            border-color: var(--ouro);
             color: var(--ouro-claro);
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s;
+            box-shadow: 0 0 20px rgba(200, 168, 75, 0.5);
+            transform: translateY(-2px);
+            z-index: 2;
         }
 
-        .week-item.current .week-tooltip {
-            opacity: 1;
+        .week-item.current .item-icon { 
+            opacity: 1; 
+            color: var(--ouro-claro); 
+            font-size: 18px; 
+            line-height: 0.5;
+            margin-top: 6px;
         }
 
         /* ── TIMELINE ── */
@@ -1029,14 +1042,19 @@
             for (let i = 1; i <= TOTAL_WEEKS; i++) {
                 const item = document.createElement('div');
                 item.className = 'week-item';
-                if (state.type === 'post' || (state.type === 'live' && i < state.week)) item.classList.add('done');
-                if (state.type === 'live' && i === state.week) item.classList.add('current');
+                
+                let iconContentHTML = '';
 
-                const tooltip = document.createElement('div');
-                tooltip.className = 'week-tooltip';
-                tooltip.textContent = `Semana ${i}`;
-                item.appendChild(tooltip);
+                if (state.type === 'post' || (state.type === 'live' && i < state.week)) {
+                    item.classList.add('done');
+                    iconContentHTML = '<div class="item-icon">✓</div>';
+                }
+                else if (state.type === 'live' && i === state.week) {
+                    item.classList.add('current');
+                    iconContentHTML = '<div class="item-icon">•</div>';
+                }
 
+                item.innerHTML = `S${i}${iconContentHTML}`;
                 container.appendChild(item);
             }
         }
@@ -1050,7 +1068,12 @@
             } else {
                 const phaseName = state.phase ? state.phase.name : 'Transição';
                 const subName = state.sub ? state.sub.name : '';
-                display.innerHTML = `${phaseName} · <strong>${subName}</strong> · Semana ${state.week} de 16`;
+                
+                const now = new Date();
+                const options = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
+                const dateStr = now.toLocaleDateString('pt-BR', options);
+
+                display.innerHTML = `${phaseName} · <strong>S${state.week} — ${subName}</strong> · Semana ${state.week} de 16<div style="font-size: 14px; color: var(--cinza-claro); margin-top: 8px; font-family: 'DM Sans', sans-serif; font-style: normal;">${dateStr}</div>`;
             }
         }
 
