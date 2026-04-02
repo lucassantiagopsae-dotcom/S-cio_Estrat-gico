@@ -1012,7 +1012,7 @@
         const formatFullDate = (date) => date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
 
         function getCurrentState() {
-            const now = new Date();
+            const now = window.DEBUG_DATE || new Date();
             const diffTime = now - START_DATE;
             const currentWeek = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7)) + 1;
 
@@ -1069,7 +1069,7 @@
                 const phaseName = state.phase ? state.phase.name : 'Transição';
                 const subName = state.sub ? state.sub.name : '';
                 
-                const now = new Date();
+                const now = window.DEBUG_DATE || new Date();
                 const options = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
                 const dateStr = now.toLocaleDateString('pt-BR', options);
 
@@ -1223,6 +1223,8 @@
         render();
         setInterval(render, 60000); // Update every minute
     </script>
+    <script src="simulador.js"></script>
 </body>
+
 
 </html>
