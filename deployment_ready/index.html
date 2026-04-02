@@ -538,9 +538,15 @@
             box-shadow: 2px 0 18px rgba(200,168,75,0.45);
         }
 
+        .phase-card.done.active::before {
+            background: var(--verde-medio);
+            box-shadow: 2px 0 18px rgba(39,107,56,0.45);
+        }
+
         .phase-card:hover { border-color: rgba(200, 168, 75, 0.3); }
         .phase-card.done:hover { border-color: rgba(39, 107, 56, 0.6); }
         .phase-card.active { border-color: rgba(200, 168, 75, 0.5); }
+        .phase-card.done.active { border-color: rgba(39, 107, 56, 0.6); }
 
         .phase-header-inner {
             display: flex;
@@ -563,6 +569,10 @@
             background: rgba(200, 168, 75, 0.03);
         }
 
+        .phase-card.done.active .phase-header-inner {
+            background: rgba(26, 92, 46, 0.15);
+        }
+
         .phase-num {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 64px;
@@ -577,6 +587,10 @@
 
         .phase-card.done .phase-num {
             color: rgba(39, 107, 56, 0.3);
+        }
+
+        .phase-card.done.active .phase-num {
+            color: rgba(39, 107, 56, 0.4);
         }
 
         .phase-info {
@@ -602,6 +616,10 @@
             color: var(--ouro-claro);
             font-style: italic;
             font-weight: 400;
+        }
+
+        .phase-card.done.active .phase-name {
+            color: #4ADE80;
         }
 
         .phase-meta {
@@ -665,6 +683,11 @@
             color: var(--ouro);
         }
 
+        .phase-card.done.active .phase-chevron {
+            transform: rotate(90deg);
+            color: #4ADE80;
+        }
+
         /* Card Content */
         .phase-body {
             max-height: 0;
@@ -679,6 +702,34 @@
 
         .phase-body-inner {
             padding: 0 48px 48px;
+        }
+
+        /* Active Callout */
+        .act-callout {
+            margin: 0 -48px;
+            padding: 13px 48px;
+            background: rgba(200, 168, 75, 0.055);
+            border-top: 1px solid rgba(200, 168, 75, 0.14);
+            border-bottom: 1px solid rgba(200, 168, 75, 0.14);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .act-callout iconify-icon {
+            font-size: 16px;
+            color: var(--ouro);
+        }
+
+        .act-callout div {
+            font-size: 13px;
+            color: var(--cinza-claro);
+        }
+
+        .act-callout strong {
+            color: var(--ouro-claro);
+            font-weight: 400;
         }
 
         /* Week Strip */
@@ -764,6 +815,10 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
             border-color: rgba(200, 168, 75, 0.2);
         }
+        
+        .sub-card.done:hover {
+            border-color: rgba(39, 107, 56, 0.4);
+        }
 
         .sub-card::before {
             content: '';
@@ -777,9 +832,18 @@
             transition: opacity 0.3s ease;
         }
 
+        .sub-card.done::before {
+            background: radial-gradient(circle at center, rgba(26, 92, 46, 0.08) 0%, transparent 70%);
+        }
+
         .sub-card:hover::before {
             opacity: 1;
             background: radial-gradient(circle at center, rgba(200, 168, 75, 0.15) 0%, transparent 70%);
+        }
+
+        .sub-card.done:hover::before {
+            opacity: 1;
+            background: radial-gradient(circle at center, rgba(26, 92, 46, 0.15) 0%, transparent 70%);
         }
 
 
@@ -888,7 +952,9 @@
         }
 
         .action-item.done .action-check {
-            border-color: var(--verde);
+            border-color: transparent;
+            color: #4ADE80;
+            font-size: 20px;
         }
 
         .action-item.current .action-check {
@@ -967,6 +1033,11 @@
 
             .phase-body-inner {
                 padding: 0 24px 32px;
+            }
+
+            .act-callout {
+                margin: 0 -24px;
+                padding: 13px 24px;
             }
 
             .phase-num {
@@ -1280,7 +1351,7 @@
                     const weekLabel = sub.weeks[0] === 0 ? 'Pré-Início' : sub.weeks.length === 1 ? `Semana ${sub.weeks[0]}` : `Semanas ${sub.weeks[0]}-${sub.weeks[sub.weeks.length - 1]}`;
 
                     subsHTML += `
-                        <div class="sub-card">
+                        <div class="sub-card ${subStatus}">
                             <span class="sub-tag">${weekLabel}</span>
                             <h4 class="sub-title">${sub.name}</h4>
                             <div class="sub-duration">${formatDate(getWeekRange(Math.max(1, sMin)).start)} → ${formatDate(getWeekRange(Math.max(1, sMax)).end)}</div>
@@ -1288,6 +1359,21 @@
                             <ul class="action-list">${actionsHTML}</ul>
                         </div>`;
                 });
+
+                let calloutHTML = '';
+                if (isActive) {
+                    let curSubName = '';
+                    const curSub = phase.subs.find(s => state.week >= Math.min(...s.weeks) && state.week <= Math.max(...s.weeks));
+                    if (curSub) {
+                        curSubName = ` · Trabalhando em: <strong>${curSub.name}</strong>`;
+                    }
+                    calloutHTML = `
+                        <div class="act-callout">
+                            <iconify-icon icon="solar:star-fall-minimalistic-bold-duotone"></iconify-icon>
+                            <div>Fase <strong>ativa agora</strong> · Semana ${state.week} de 16${curSubName}</div>
+                        </div>
+                    `;
+                }
 
                 card.innerHTML = `
                     <div class="phase-header-inner" title="Clique para expandir ou recolher os detalhes desta fase">
@@ -1301,6 +1387,7 @@
                     </div>
                     <div class="phase-body">
                         <div class="phase-body-inner">
+                            ${calloutHTML}
                             <div class="week-strip">
                                 ${allWeeks.map(w => {
                     const wkState = (state.type === 'post' || (state.type === 'live' && state.week > w)) ? 'done' : (state.type === 'live' && state.week === w) ? 'current' : 'future';
