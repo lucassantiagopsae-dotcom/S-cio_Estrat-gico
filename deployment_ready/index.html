@@ -316,17 +316,60 @@
             -webkit-text-stroke: 1px var(--glass-border);
         }
 
-        .phase-grid { display: grid; grid-template-columns: 1fr; gap: 4px; }
+        .phase-grid-container {
+            width: 100%;
+        }
+        
+        .phase-grid { 
+            display: flex; 
+            gap: 24px; 
+            overflow-x: auto; 
+            padding-bottom: 32px; 
+            scroll-snap-type: x proximity;
+            align-items: flex-start;
+            cursor: grab;
+        }
+        /* Safari/Flexbox fix for right padding */
+        .phase-grid::after {
+            content: '';
+            flex: 0 0 auto;
+            width: max(64px, calc((100vw - var(--max-width)) / 2 + 64px));
+        }
+        .phase-grid::before {
+            content: '';
+            flex: 0 0 auto;
+            width: max(64px, calc((100vw - var(--max-width)) / 2 + 64px));
+            margin-left: -24px; /* offset the column gap */
+        }
+
+        .phase-grid:active {
+            cursor: grabbing;
+        }
+        
+        .phase-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+        .phase-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+        }
+        .phase-grid::-webkit-scrollbar-thumb {
+            background: rgba(200, 168, 75, 0.2);
+            border-radius: 4px;
+        }
+        .phase-grid::-webkit-scrollbar-thumb:hover {
+            background: rgba(200, 168, 75, 0.4);
+        }
 
         .phase-card {
             background: var(--cinza-escuro);
             border: 1px solid var(--glass-border);
             border-radius: 4px;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
+            min-width: 400px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
         }
-        .phase-card:hover { border-color: rgba(200,168,75,0.3); background: #1c211d; }
         .phase-card.active { border-color: rgba(200,168,75,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
 
         .phase-header-inner {
@@ -368,21 +411,10 @@
             50% { box-shadow: 0 0 15px rgba(200,168,75,0.3); }
         }
 
-        .phase-chevron {
-            font-size: 14px;
-            color: var(--cinza-claro);
-            transition: transform 0.4s;
-        }
-        .phase-card.active .phase-chevron { transform: rotate(90deg); color: var(--ouro); }
-
         /* Card Content */
         .phase-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             background: rgba(0,0,0,0.2);
         }
-        .phase-card.active .phase-body { max-height: 2000px; }
         .phase-body-inner { padding: 0 48px 48px; }
 
         /* Week Strip */
@@ -407,8 +439,7 @@
         .wpip.current .wpip-label { color: var(--ouro); }
 
         /* Subtopics Grid */
-        .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-        @media (max-width: 900px) { .sub-grid { grid-template-columns: 1fr; } }
+        .sub-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
         
         .sub-card {
             background: rgba(255,255,255,0.02);
@@ -491,6 +522,22 @@
         @media (max-width: 768px) {
             .hero-content { padding: 0 24px; }
             .container-main { padding: 0 24px; }
+            
+            .phase-grid { 
+                gap: 16px;
+            }
+            .phase-grid::before,
+            .phase-grid::after {
+                width: 24px;
+            }
+            .phase-grid::before {
+                margin-left: -16px; /* offset gap */
+            }
+
+            .phase-card {
+                min-width: 85vw; /* Slightly narrower to show there's more to scroll */
+            }
+
             .phase-header-inner { padding: 24px; gap: 20px; }
             .phase-body-inner { padding: 0 24px 32px; }
             .phase-num { font-size: 48px; min-width: 50px; }
@@ -555,7 +602,10 @@
                     <h2 class="timeline-title">Linha do <em>Tempo</em></h2>
                     <div class="timeline-year">2026</div>
                 </div>
+            </div>
 
+            <!-- Full width grid -->
+            <div class="phase-grid-container">
                 <div class="phase-grid" id="timeline-grid">
                     <!-- Iterated by JS -->
                 </div>
@@ -740,10 +790,8 @@
 
                 const card = document.createElement('div');
                 card.className = `phase-card reveal ${cardState}`;
-                card.onclick = () => {
-                    document.querySelectorAll('.phase-card').forEach(c => { if(c !== card) c.classList.remove('active') });
-                    card.classList.toggle('active');
-                };
+                // Removed onclick for accordion since it's a static column now.
+
 
                 // Subtopics HTML
                 let subsHTML = '';
@@ -793,7 +841,6 @@
                             <h3 class="phase-name">${phase.name}</h3>
                         </div>
                         <div class="phase-status-badge ${badgeClass}">${statusBadge}</div>
-                        <div class="phase-chevron">▶</div>
                     </div>
                     <div class="phase-body">
                         <div class="phase-body-inner">
@@ -842,6 +889,35 @@
             });
         }
 
+        function initHorizontalDrag() {
+            const slider = document.querySelector('.phase-grid');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.style.scrollSnapType = 'none'; // Disable snap while dragging
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.style.scrollSnapType = 'x proximity';
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.scrollSnapType = 'x proximity';
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2; // scroll-fast
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        }
+
         // ── BOOTSTRAP ──
         function render() {
             const state = getCurrentState();
@@ -858,7 +934,9 @@
 
         initCursor();
         render();
+        initHorizontalDrag();
         setInterval(render, 60000); // Update every minute
+
     </script>
 </body>
 </html>
