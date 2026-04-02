@@ -1164,9 +1164,9 @@
 
                 card.innerHTML = `
                     <div class="phase-header-inner">
-                        <div class="phase-num">${String(phase.id).padStart(2, '0')}</div>
+                        <div class="phase-num">${String(phase.id + 1).padStart(2, '0')}</div>
                         <div class="phase-info">
-                            <div class="phase-label">Fase ${phase.id} · ${formatDate(dateStart)} → ${formatDate(dateEnd)}</div>
+                            <div class="phase-label">Fase ${phase.id + 1} · ${formatDate(dateStart)} → ${formatDate(dateEnd)}</div>
                             <h3 class="phase-name">${phase.name}</h3>
                         </div>
                         <div class="phase-status-badge ${badgeClass}">${statusBadge}</div>
