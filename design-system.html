@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Sócio Estratégico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* --- COPIED CORE STYLES FROM ORIGINAL --- */
+:root {
+  --verde: #1A5C2E;
+  --verde-medio: #276B38;
+  --verde-claro: #348B49;
+  --ouro: #C8A84B;
+  --ouro-claro: #E2C878;
+  --ouro-escuro: #9A7A1A;
+  --ouro-texto: #D4B35A;
+  --preto: #080C09;
+  --quase-preto: #0D110E;
+  --cinza-escuro: #161A17;
+  --cinza-medio: #232820;
+  --cinza: #363B32;
+  --cinza-claro: #6B7265;
+  --off-white: #F4F2E7;
+  --branco: #FAFAF4;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--preto);
+  color: var(--off-white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Cursor elements */
+.cursor {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--ouro); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(200,168,75,0.45);
+  border-radius: 50%; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .18s, height .18s, background .18s, border-color .18s;
+}
+.cursor-ring.h { width: 54px; height: 54px; border-color: var(--ouro); background: rgba(200,168,75,0.05); }
+
+/* --- DESIGN SYSTEM NAV --- */
+.ds-nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  height: 60px;
+  background: rgba(13,17,14,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.ds-nav a {
+  color: var(--cinza-claro);
+  text-decoration: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: color 0.3s;
+  font-weight: 400;
+}
+.ds-nav a:hover { color: var(--ouro); }
+
+/* --- SECTION WRAPPERS --- */
+.ds-section {
+  padding: 120px 72px 80px;
+  max-width: 1300px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.ds-section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: var(--ouro);
+  margin-bottom: 60px;
+  text-transform: uppercase;
+}
+
+/* --- REUSED ORIGINAL CLASSES --- */
+.hero { min-height: 100vh; position: relative; overflow: hidden; display: flex; align-items: flex-end; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: grayscale(10%) contrast(1.08) brightness(0.85); z-index: 0; }
+.hero-photo-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,12,9,0.97) 0%, rgba(8,12,9,0.75) 28%, rgba(8,12,9,0.25) 55%, transparent 80%), linear-gradient(to right, rgba(8,12,9,0.5) 0%, transparent 60%); z-index: 1; }
+.hero-left { position: relative; z-index: 2; width: 100%; padding: 80px 72px 80px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-glow { position: absolute; top: -15%; right: -8%; width: 65vw; height: 65vw; background: radial-gradient(circle, rgba(26,92,46,0.18) 0%, transparent 65%); pointer-events: none; }
+.hero-ring { position: absolute; top: -18%; right: -12%; width: 75vw; height: 75vw; border: 1px solid rgba(200,168,75,0.07); border-radius: 50%; pointer-events: none; }
+.hero-vline { position: absolute; top: 36px; right: 64px; width: 1px; height: 100px; background: linear-gradient(to bottom, transparent, rgba(200,168,75,0.5), transparent); }
+.hero-vline::after { content: ''; position: absolute; top: 50px; left: -50px; width: 100px; height: 1px; background: linear-gradient(to right, transparent, rgba(200,168,75,0.5), transparent); }
+.hero-logo { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; margin-bottom: 36px; opacity: 0; animation: fadeUp .7s ease forwards .1s; box-shadow: 0 0 0 1px rgba(200,168,75,0.2), 0 8px 32px rgba(0,0,0,0.5); }
+.hero-tag { font-size: 10px; font-weight: 400; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ouro); margin-bottom: 32px; display: flex; align-items: center; gap: 14px; opacity: 0; animation: fadeUp .8s ease forwards .25s; }
+.hero-tag::before { content: ''; display: block; width: 36px; height: 1px; background: var(--ouro); }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(72px, 10vw, 140px); font-weight: 600; line-height: 0.9; letter-spacing: -0.025em; margin-bottom: 0; opacity: 0; animation: fadeUp .9s ease forwards .3s; white-space: nowrap; text-shadow: 0 4px 40px rgba(0,0,0,0.6); }
+.hero-title .line1 { display: block; color: var(--off-white); }
+.hero-title .line2 { display: block; font-style: italic; font-weight: 400; color: var(--ouro-claro); }
+.hero-subtitle { font-size: clamp(17px, 1.8vw, 22px); font-weight: 300; color: rgba(245,242,231,0.82); margin-top: 28px; max-width: 680px; line-height: 1.65; opacity: 0; animation: fadeUp .9s ease forwards .5s; text-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+.hero-stats { display: flex; gap: 52px; margin-top: 44px; opacity: 0; animation: fadeUp .9s ease forwards .7s; }
+.hero-stat span:first-child { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 60px; color: var(--ouro); line-height: 1; }
+.hero-stat span:last-child { display: block; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cinza-claro); margin-top: 3px; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Typography specification layout */
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-row { border-bottom: 1px solid rgba(255,255,255,0.03); padding: 40px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+.spec-label { font-family: 'Bebas Neue', sans-serif; font-size: 10px; letter-spacing: 0.2em; color: var(--cinza-claro); min-width: 120px; text-transform: uppercase; }
+.spec-preview { flex: 1; }
+.spec-meta { font-size: 10px; color: var(--cinza-claro); opacity: 0.6; text-align: right; letter-spacing: 0.05em; min-width: 100px; }
+
+/* Colors & Surfaces */
+.grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.swatch { border: 1px solid rgba(255,255,255,0.05); padding: 15px; background: var(--cinza-escuro); border-radius: 2px; }
+.swatch-color { height: 80px; width: 100%; border-radius: 1px; margin-bottom: 15px; }
+.swatch-meta { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--off-white); display: flex; justify-content: space-between; }
+.swatch-hex { font-family: 'DM Sans', sans-serif; font-size: 10px; color: var(--cinza-claro); margin-top: 4px; }
+
+/* Components Preview classes */
+.live-badge { display: flex; align-items: center; gap: 8px; background: rgba(26,92,46,0.22); border: 1px solid rgba(26,92,46,0.55); border-radius: 2px; padding: 7px 16px; width: fit-content; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; animation: livePulse 2.2s ease-in-out infinite; }
+@keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.5); } 50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); } }
+.live-badge span { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #4ADE80; font-weight: 500; }
+
+.mbadge { padding: 5px 14px; border-radius: 1px; font-size: 8.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; width: fit-content; }
+.bdone { background: rgba(26,92,46,0.14); border: 1px solid rgba(26,92,46,0.4); color: #4ADE80; }
+.bcur { background: rgba(200,168,75,0.09); border: 1px solid rgba(200,168,75,0.38); color: var(--ouro-claro); animation: bGlow 3s ease-in-out infinite; }
+@keyframes bGlow { 0%,100% { box-shadow: none; } 50% { box-shadow: 0 0 14px rgba(200,168,75,0.28); } }
+.bfut { background: transparent; border: 1px solid var(--cinza); color: var(--cinza-claro); }
+
+.week-pip { width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.1); position: relative; }
+.week-pip.done { background: var(--verde-medio); }
+.week-pip.current { background: var(--ouro); height: 12px; border-radius: 4px; box-shadow: 0 0 14px rgba(200,168,75,0.8); }
+
+.action-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04); max-width: 400px; }
+.anum { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: rgba(255,255,255,0.09); min-width: 28px; line-height: 1; }
+.atxt { font-size: 13px; font-weight: 300; color: var(--cinza-claro); flex: 1; }
+.achk { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--cinza); flex-shrink: 0; }
+.action-row.cur .achk { border-color: var(--ouro); box-shadow: 0 0 6px rgba(200,168,75,0.4); }
+
+/* Generic layout helpers */
+.component-grid { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+
+/* Reveal for motion gallery */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; width: fit-content; }
+.reveal.vis { opacity: 1; transform: none; }
+
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- Design System Navigation -->
+<nav class="ds-nav">
+  <a href="#hero">Hero</a>
+  <a href="#typography">Typography</a>
+  <a href="#colors">Colors & Surfaces</a>
+  <a href="#components">Components</a>
+  <a href="#motion">Motion</a>
+</nav>
+
+<!-- 0) Hero (Exact Clone, Text Adapted) -->
+<section class="hero" id="hero">
+  <img class="hero-photo" src="data:image/jpeg;base64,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if5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5Rif5RRRRA" alt="SE">
+  <div class="hero-photo-overlay"></div>
+  <div class="hero-left">
+    <div class="hero-glow"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-vline"></div>
+    <img class="hero-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAOlBXgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc6R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqptqpqWl6814697m5m5+frx9aWvo6Pq8p6ub3+n3+w==/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABIAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc6R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqptqpqWl6814697m5m5+frx9aWvo6Pq8p6ub3+n3+w==/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc6R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqptqpqWl6814697m5m5+frx9aWvo6Pq8p6ub3+n3+w==/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAEgASADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc6R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqptqpqWl6814697m5m5+frx9aWvo6Pq8p6ub3+n3+w==/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABIAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc6R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqptqpqWl6814697m5m5+frx9aWvo6Pq8p6ub3+n3+w==/8QAHAABAAIDAQEBAAAAAAAAAAAAAAYHBAUIAwIB/8QANRAAAgEDBAECAgkEAgMAAAAAAQIDBAURAAYSIQcxE0EUFSIyUWFxgZEjQqGxM8EWNENS0f/EABgBAQEBAQEAAAAAAAAAAAAAAAACAQME/8QAIREAAwACAgIDAQEAAAAAAAAAAAERAiExEkEDImETUXH/2gAMAwEAAhEDEQA/AL80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018f6pS6v66O77PqG8N7e8t26vXWlvq6u9p3N9TfUdUp06rXNaXscGCCQSCQRBBIK8Oitf2Nq706GvES4srluWcauX0T7mtcl7h7XAsAnf0Z6B7yVru6onR0/L0ZfI6T6f6N7P0yMvI6E8Z4ZfQZk7O4z9N1R9f9I6V8I5AnV9R878X612u9HNo8DODuV6N39VbT6G8+KqUvE6VpBvVfIn0fWpXNCq/rc9ZpY6COIBeIInSDuvC4X9K3Lp6G4pY/Uaf9VYHgvN6/0M+T09reHBHuj5Z99u7fK9Bf9PzB92tqXpuj6vQf9Z9XpWpOHZ9fE76n8V9B8m8Qcta00fc2mP2txX0/U2M899LzRjQ+87WfC17+v0p8fH09UfO83jtLllvkvI8ZunV6tS4r1HVatRxNV9QyXE6kk95KOfXvE9q9X7RMTpZ9zdXlWnQpC4A9KxgEAsAd1Y7OnidK8HCHuXatFmNJKGPH97OPrMLwZXjf2Id0XIk6Ieq0Z6R8DmlD5H/C38X81vYvSAsH09M3vDb+tNTo6N3U+B8YI8V6fX6XpMvDPO+T6ZPH9TjG4v7mIGo9K6f8AF32Y0OitjnEOmAnV8+XAn+m+V3p7Xf8AA9i9J64RCHYre+7jZ5+eknGUoSXKMvLpYp8N0S6vXfEOi2A7D8m256W9To7dD0Ony/FvYfH+a5Ove9r0UclUeS8h43Y/Un0RFrTshS6Sxt1PHe09wzZf6XIn6r0V/8v4OReK2N0H6vW8H9F86/atp9M/O8/ofM8N8B3X580VzC6B/5XfX8C0pPrW3HAn9zDlt93A0uXfH6V1H0m7Y3XC7H6796Xq4+rHHfEun/NdfO/m70fN83X9HPr8v+SscNAnZcl4C/Yp0fEfwEOfY/mruP7fHzXi9f8AeR7v8Mv/ALOf7f8ABtmTytI+lq0vXk3Bv96vTIdmH8Vp6p5fUfReofps0yPyRRC+id5m9MvYn5IsR+SREK0I813hH81E/fGv/8AI58vev5Gpt9X80vSPrf+K96/8/4OM7h88n9/9jP0X7m1/pY9/ivYdfk+x6uO0L29j+mZ7L49/w3/T5PnHmP83P7/8Asf0v4A0p2A4e6a8mAtP9L2MInp7I/vA66/xY1969T5/98f3OJoftS/o0n9P6lSscOf0XNfUfkPq+9+X9T6H+NfXf0+G+P9f8A/X4Prb8F6D6qfO/mI9S/o73v5V6i9eYpY7v0v4LpYtC6+H83+h9P9X/6mPZ9D/AJR9W9f/AAn/AOL6/wDg/W9Y/wBof/of+6G9Y/2h/wDon+C9b1Sfofr9o/rG9Y/2h/8Aon+C6B+C3U+E9K+qfTfhL+ivofW/5P8Ac9Wv1x9D+f7R/X56pXq6fHUP53Xf5Gfz/wB39G9o8lH/AOfZ/hf0v4K+XvV8P9f4P9r8/Pz9Sj9P+S9K+vPoj6V9EfRP7X/J/p1+vPofzT9D/PivS+1P+vj/r5+vL+X6P53R50n9O/r6P9n0p9XfUv0D8v+vL+X6N7r6W+A/Bf759dfi/wAn67Yf9/8AX4K0+B/P5+pL7m/Xp/z76X0P9f8AwXrvqv6fB/0/8P8AU/8AD7Z/X576pPofp4vH4X9TfXF/TfXmP6PrF9ZfvX9f+S7H/X+P4PgP8p/yT9Ofu/k+mPpf6W+uXofqv6X+r/f9ZPvR/U/zT6D70v3R/Xn1X9Vv68vWv9Yvov6YvPq76G/P/AF5+pB7v5Xwv8L/P4Pv9Bfyn6v70f7H771G/Uv1D61fVPoj6I+F/wfov9P8Arz6r+pXyP0X70f736n+aD6i9Bv5fr1Wfqv1X6v9f/H6OfrH89P8AMz/9k=" alt="Rugido Branding">
+  <div class="hero-photo-overlay"></div>
+  <div class="hero-left">
+    <div class="hero-glow"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-vline"></div>
+    <div class="hero-tag">Design System Showcase</div>
+    <h1 class="hero-title">
+      <span class="line1">SÓCIO</span>
+      <span class="line2">Estratégico</span>
+    </h1>
+    <p class="hero-subtitle">Referência visual e guia de componentes para o ecossistema Rugido Digital. Uma estrutura construída para escala, autoridade e elegância.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span>16</span><span>Weeks</span></div>
+      <div class="hero-stat"><span>04</span><span>Phases</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1) Typography Section -->
+<section class="ds-section" id="typography">
+  <h2 class="ds-section-title">01 — Typography</h2>
+  <div class="spec-table">
+    <div class="spec-row">
+      <span class="spec-label">Heading 1</span>
+      <div class="spec-preview"><h1 class="hero-title">Heading Large</h1></div>
+      <span class="spec-meta">140px / 0.9</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Heading 2</span>
+      <div class="spec-preview"><h1 class="tl-title" style="font-family:'Cormorant Garamond'; font-size:60px; font-weight:600;">Secondary Title</h1></div>
+      <span class="spec-meta">60px / 1.0</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Heading 3</span>
+      <div class="spec-preview"><h2 class="mphase-name" style="font-family:'Cormorant Garamond'; font-size:36px; font-weight:600;">Monthly Phase</h2></div>
+      <span class="spec-meta">36px / 1.0</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Display L</span>
+      <div class="spec-preview" style="font-family:'Bebas Neue'; font-size: 60px; color: var(--ouro);">60.00</div>
+      <span class="spec-meta">60px / 1.0</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Paragraph</span>
+      <div class="spec-preview"><p class="hero-subtitle">Este é o corpo de texto padrão utilizado em descrições e legendas detalhadas do sistema.</p></div>
+      <span class="spec-meta">20px / 1.65</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Small Label</span>
+      <div class="spec-preview"><span class="hero-tag">Aceleração Estratégica</span></div>
+      <span class="spec-meta">10px / 0.26em</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2) Colors & Surfaces -->
+<section class="ds-section" id="colors">
+  <h2 class="ds-section-title">02 — Colors & Surfaces</h2>
+  <div class="grid-swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background:var(--ouro)"></div>
+      <div class="swatch-meta"><span>Ouro</span></div>
+      <div class="swatch-hex">#C8A84B</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:var(--verde)"></div>
+      <div class="swatch-meta"><span>Verde Marca</span></div>
+      <div class="swatch-hex">#1A5C2E</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:var(--cinza-claro)"></div>
+      <div class="swatch-meta"><span>Cinza Texto</span></div>
+      <div class="swatch-hex">#6B7265</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:var(--quase-preto); border: 1px solid rgba(255,255,255,0.1);"></div>
+      <div class="swatch-meta"><span>Quase Preto</span></div>
+      <div class="swatch-hex">#0D110E</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(to bottom, var(--ouro-claro), var(--ouro-escuro))"></div>
+      <div class="swatch-meta"><span>Ouro Gradient</span></div>
+      <div class="swatch-hex">Complex</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3) UI Components -->
+<section class="ds-section" id="components">
+  <h2 class="ds-section-title">03 — UI Components</h2>
+  
+  <div style="margin-bottom: 60px;">
+    <p class="ds-section-title" style="color:var(--cinza-claro); margin-bottom: 20px;">Status Badges</p>
+    <div class="component-grid">
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        <span>Projeto Ativo</span>
+      </div>
+      <div class="mbadge bcur">Em Andamento</div>
+      <div class="mbadge bdone">Concluído</div>
+      <div class="mbadge bfut">Em Breve</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 60px;">
+    <p class="ds-section-title" style="color:var(--cinza-claro); margin-bottom: 20px;">Progress Trackers</p>
+    <div class="component-grid">
+      <div class="week-pip done"></div>
+      <div class="week-pip current"></div>
+      <div class="week-pip future"></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ds-section-title" style="color:var(--cinza-claro); margin-bottom: 20px;">Action Item States</p>
+    <div class="action-row">
+      <div class="anum">01</div>
+      <div class="atxt">Default Action Item</div>
+      <div class="achk"></div>
+    </div>
+    <div class="action-row cur">
+      <div class="anum" style="color: rgba(200,168,75,0.4);">02</div>
+      <div class="atxt" style="color: var(--off-white);">Active/Focused Item</div>
+      <div class="achk"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5) Motion Gallery -->
+<section class="ds-section" id="motion">
+  <h2 class="ds-section-title">05 — Motion & Interaction</h2>
+  <div class="component-grid">
+     <div class="reveal" id="motion1">
+       <div class="swatch" style="width: 250px;">
+         <p class="ds-section-title" style="margin-bottom:10px;">Entrance Animation</p>
+         <p class="atxt">Class: .reveal.vis</p>
+       </div>
+     </div>
+     
+     <div class="cursor-ring h" style="position:static; margin:0; transform:none;"></div>
+     <span class="atxt">Cursor Highlight State (.h)</span>
+  </div>
+</section>
+
+<footer style="padding: 100px 72px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+  <p class="atxt">Design System Generated for Lucas Rugido • 2026</p>
+</footer>
+
+<script>
+// Logic for interaction
+const curEl = document.getElementById('cur');
+const rngEl = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  curEl.style.left=mx+'px'; curEl.style.top=my+'px';
+});
+
+(function animR(){ 
+  rx+=(mx-rx)*.12; 
+  ry+=(my-ry)*.12; 
+  rngEl.style.left=rx+'px'; 
+  rngEl.style.top=ry+'px'; 
+  requestAnimationFrame(animR); 
+})();
+
+// Intersection observer for motion demo
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+},{threshold:0.1});
+
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Highlights on links
+document.querySelectorAll('a, .swatch').forEach(el=>{
+  el.addEventListener('mouseenter',()=>rngEl.classList.add('h'));
+  el.addEventListener('mouseleave',()=>rngEl.classList.remove('h'));
+});
+</script>
+</body>
+</html>
