@@ -7,7 +7,7 @@
     <meta name="description"
         content="Sócio Estratégico Rugido — Uma jornada de 16 semanas de transformação estruturada para empresários de alto nível.">
     <title>Sócio Estratégico — Timeline Rugido</title>
-    <link rel="icon" type="image/webp" href="favicon.webp">
+    <link rel="icon" type="image/webp" href="assets/favicon.webp">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1059,7 +1059,7 @@
     <main>
         <!-- HERO -->
         <section class="hero">
-            <img class="hero-photo" src="socio-estrategico-rugido-hero.webp"
+            <img class="hero-photo" src="assets/socio-estrategico-rugido-hero.webp"
                 alt="Sócio Estratégico Rugido - Planejamento e Estratégia Timeline">
             <div class="hero-photo-overlay"></div>
 
@@ -1067,7 +1067,7 @@
                 <div class="hero-glow"></div>
                 <div class="hero-ring"></div>
                 <div class="hero-vline"></div>
-                <img class="hero-logo" src="logo.webp" alt="Sócio Estratégico Rugido">
+                <img class="hero-logo" src="assets/logo.webp" alt="Sócio Estratégico Rugido">
                 <div class="hero-tag">Início 13 de Abril · 2026</div>
 
                 <div class="hero-title">
@@ -1125,7 +1125,7 @@
     <footer>
         <div class="container-main">
             <div class="footer-brand">
-                <img class="footer-logo" src="logo.webp" alt="Logo Rugido">
+                <img class="footer-logo" src="assets/logo.webp" alt="Logo Rugido">
                 <span>Sócio <em>Estratégico</em></span>
             </div>
             <div class="footer-meta" id="footer-meta">
@@ -1218,7 +1218,7 @@
         const formatFullDate = (date) => date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
 
         function getCurrentState() {
-            const now = window.DEBUG_DATE || new Date();
+            const now = new Date();
             const diffTime = now - START_DATE;
             const currentWeek = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7)) + 1;
 
@@ -1281,7 +1281,7 @@
                 const phaseName = state.phase ? state.phase.name : 'Transição';
                 const subName = state.sub ? state.sub.name : '';
                 
-                const now = window.DEBUG_DATE || new Date();
+                const now = new Date();
                 const options = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
                 const dateStr = now.toLocaleDateString('pt-BR', options);
 
@@ -1394,7 +1394,7 @@
                     let fillWidth = 0;
                     if (wkState === 'done') fillWidth = 100;
                     else if (wkState === 'current') {
-                        const now = window.DEBUG_DATE || new Date();
+                        const now = new Date();
                         const wStart = getWeekRange(w).start;
                         const passedDays = (now - wStart) / (1000 * 60 * 60 * 24);
                         const clamped = Math.max(0, Math.min(7, passedDays));
@@ -1461,7 +1461,6 @@
         render();
         setInterval(render, 60000); // Update every minute
     </script>
-    <script src="simulador.js"></script>
 </body>
 
 
