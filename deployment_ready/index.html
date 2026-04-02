@@ -15,6 +15,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 
     <style>
         :root {
@@ -150,6 +151,51 @@
             z-index: 1;
         }
 
+        .hero-glow {
+            position: absolute;
+            top: -15%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(200, 168, 75, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: screen;
+        }
+
+        .hero-ring {
+            position: absolute;
+            top: -20%;
+            right: -15%;
+            width: 60vw;
+            height: 60vw;
+            border: 1px solid rgba(200, 168, 75, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-vline {
+            position: absolute;
+            top: 24px;
+            right: 64px;
+            width: 1px;
+            height: 140px;
+            background: linear-gradient(to bottom, transparent, rgba(200, 168, 75, 0.6), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-vline::after {
+            content: '';
+            position: absolute;
+            top: 70px;
+            left: -70px;
+            width: 140px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(200, 168, 75, 0.6), transparent);
+        }
+
         .hero-content {
             position: relative;
             z-index: 2;
@@ -262,9 +308,25 @@
         .status-section {
             padding: 64px 0;
             background: var(--quase-preto);
+            background-image:
+                linear-gradient(rgba(26, 92, 46, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 92, 46, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
             border-top: 1px solid var(--glass-border);
             border-bottom: 1px solid var(--glass-border);
             position: relative;
+            overflow: hidden;
+        }
+
+        .status-section::before {
+            content: '';
+            position: absolute;
+            left: -160px;
+            top: -160px;
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(26, 92, 46, 0.14) 0%, transparent 70%);
+            pointer-events: none;
         }
 
         .container-main {
@@ -406,6 +468,10 @@
         /* ── TIMELINE ── */
         .timeline-section {
             padding: 100px 0;
+            background-image:
+                linear-gradient(rgba(26, 92, 46, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 92, 46, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
         }
 
         .timeline-header {
@@ -446,27 +512,50 @@
         .phase-card {
             background: var(--cinza-escuro);
             border: 1px solid var(--glass-border);
-            border-radius: 4px;
+            border-radius: 6px;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
+            position: relative;
         }
 
-        .phase-card:hover {
-            border-color: rgba(200, 168, 75, 0.3);
-            background: #1c211d;
+        .phase-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--cinza);
+            transition: background 0.3s, box-shadow 0.3s;
+            z-index: 2;
         }
 
-        .phase-card.active {
-            border-color: rgba(200, 168, 75, 0.5);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        .phase-card.done::before { background: var(--verde); }
+
+        .phase-card.active::before {
+            background: linear-gradient(to bottom, var(--ouro-claro), var(--ouro-escuro));
+            box-shadow: 2px 0 18px rgba(200,168,75,0.45);
         }
+
+        .phase-card:hover { border-color: rgba(200, 168, 75, 0.3); }
+        .phase-card.active { border-color: rgba(200, 168, 75, 0.5); }
 
         .phase-header-inner {
             display: flex;
             align-items: center;
             padding: 32px 48px;
             gap: 32px;
+            background: transparent;
+            transition: background 0.2s;
+        }
+
+        .phase-card:hover .phase-header-inner {
+            background: rgba(35, 40, 32, 0.9);
+        }
+
+        .phase-card.active .phase-header-inner {
+            background: rgba(200, 168, 75, 0.03);
         }
 
         .phase-num {
@@ -559,9 +648,11 @@
         }
 
         .phase-chevron {
-            font-size: 14px;
+            font-size: 24px; /* Icon size */
+            display: flex;
+            align-items: center;
             color: var(--cinza-claro);
-            transition: transform 0.4s;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.4s;
         }
 
         .phase-card.active .phase-chevron {
@@ -656,21 +747,36 @@
         .sub-card {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid var(--glass-border);
-            border-radius: 4px;
+            border-radius: 6px;
             padding: 24px;
             position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .sub-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(200, 168, 75, 0.2);
         }
 
         .sub-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            right: 0;
-            width: 60px;
-            height: 60px;
-            background: radial-gradient(circle at top right, rgba(200, 168, 75, 0.05), transparent);
+            top: -20px;
+            right: -20px;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle at center, rgba(200, 168, 75, 0.08) 0%, transparent 70%);
             pointer-events: none;
+            transition: opacity 0.3s ease;
         }
+
+        .sub-card:hover::before {
+            opacity: 1;
+            background: radial-gradient(circle at center, rgba(200, 168, 75, 0.15) 0%, transparent 70%);
+        }
+
 
         .sub-tag {
             font-size: 9px;
@@ -764,18 +870,19 @@
         }
 
         .action-check {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
             border: 1px solid var(--cinza);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 16px;
+            color: var(--preto);
             flex-shrink: 0;
         }
 
         .action-item.done .action-check {
-            background: var(--verde);
             border-color: var(--verde);
         }
 
@@ -881,6 +988,9 @@
             <div class="hero-photo-overlay"></div>
 
             <div class="hero-content">
+                <div class="hero-glow"></div>
+                <div class="hero-ring"></div>
+                <div class="hero-vline"></div>
                 <img class="hero-logo" src="logo.webp" alt="Sócio Estratégico Rugido">
                 <div class="hero-tag">Início 13 de Abril · 2026</div>
 
@@ -1068,12 +1178,12 @@
 
                 if (state.type === 'post' || (state.type === 'live' && i < state.week)) {
                     item.classList.add('done');
-                    iconContentHTML = '<div class="item-icon">✓</div>';
+                    iconContentHTML = '<div class="item-icon" style="display:flex;align-items:center;"><iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon></div>';
                     titleText = `Semana ${i} (Concluída)`;
                 }
                 else if (state.type === 'live' && i === state.week) {
                     item.classList.add('current');
-                    iconContentHTML = '<div class="item-icon">•</div>';
+                    iconContentHTML = '<div class="item-icon" style="display:flex;align-items:center;"><iconify-icon icon="solar:record-circle-bold" width="16"></iconify-icon></div>';
                     titleText = `Semana ${i} (Em Andamento)`;
                 } else {
                     titleText = `Semana ${i} (Pendente)`;
@@ -1153,7 +1263,7 @@
                     let actionsHTML = '';
                     sub.actions.forEach(act => {
                         const actClass = subStatus === 'done' ? 'done' : subStatus === 'current' ? 'current' : '';
-                        const checkIcon = subStatus === 'done' ? `<svg class="check-icon" viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg>` : '';
+                        const checkIcon = subStatus === 'done' ? `<iconify-icon icon="solar:check-circle-bold"></iconify-icon>` : '';
                         actionsHTML += `
                             <li class="action-item ${actClass}">
                                 <div class="action-num">${String(actionCounter++).padStart(2, '0')}</div>
@@ -1182,7 +1292,7 @@
                             <h3 class="phase-name">${phase.name}</h3>
                         </div>
                         <div class="phase-status-badge ${badgeClass}">${statusBadge}</div>
-                        <div class="phase-chevron">▶</div>
+                        <div class="phase-chevron"><iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon></div>
                     </div>
                     <div class="phase-body">
                         <div class="phase-body-inner">
