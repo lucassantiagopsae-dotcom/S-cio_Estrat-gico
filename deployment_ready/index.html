@@ -126,8 +126,7 @@
             position: relative;
             overflow: hidden;
             display: flex;
-            align-items: flex-end;
-            padding-bottom: 80px;
+            align-items: center;
         }
 
         .hero-photo {
@@ -726,11 +725,18 @@
         .action-item {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
             padding: 10px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.03);
             font-size: 14px;
             color: rgba(255, 255, 255, 0.6);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        
+        .action-item:hover {
+            transform: translateX(4px);
+            color: var(--ouro-claro);
+            cursor: default;
         }
 
         .action-item:last-child {
@@ -1058,16 +1064,22 @@
                 item.className = 'week-item';
                 
                 let iconContentHTML = '';
+                let titleText = '';
 
                 if (state.type === 'post' || (state.type === 'live' && i < state.week)) {
                     item.classList.add('done');
                     iconContentHTML = '<div class="item-icon">✓</div>';
+                    titleText = `Semana ${i} (Concluída)`;
                 }
                 else if (state.type === 'live' && i === state.week) {
                     item.classList.add('current');
                     iconContentHTML = '<div class="item-icon">•</div>';
+                    titleText = `Semana ${i} (Em Andamento)`;
+                } else {
+                    titleText = `Semana ${i} (Pendente)`;
                 }
 
+                item.title = titleText;
                 item.innerHTML = `S${i}${iconContentHTML}`;
                 container.appendChild(item);
             }
@@ -1163,7 +1175,7 @@
                 });
 
                 card.innerHTML = `
-                    <div class="phase-header-inner">
+                    <div class="phase-header-inner" title="Clique para expandir ou recolher os detalhes desta fase">
                         <div class="phase-num">${String(phase.id + 1).padStart(2, '0')}</div>
                         <div class="phase-info">
                             <div class="phase-label">Fase ${phase.id + 1} · ${formatDate(dateStart)} → ${formatDate(dateEnd)}</div>
@@ -1186,7 +1198,8 @@
                         const clamped = Math.max(0, Math.min(7, passedDays));
                         fillWidth = 10 + (clamped / 7) * 90;
                     }
-                    return `<div class="wpip ${wkState}"><div class="wpip-bar"><div class="wpip-fill" style="width: ${fillWidth}%;"></div></div><div class="wpip-label">S${w}</div></div>`;
+                    const titleText = wkState === 'done' ? `Semana ${w} (Concluída)` : wkState === 'current' ? `Semana ${w} (Em Andamento)` : `Semana ${w} (Pendente)`;
+                    return `<div class="wpip ${wkState}" title="${titleText}"><div class="wpip-bar"><div class="wpip-fill" style="width: ${fillWidth}%;"></div></div><div class="wpip-label">S${w}</div></div>`;
                 }).join('')}
                             </div>
                             <div class="sub-grid">${subsHTML}</div>
