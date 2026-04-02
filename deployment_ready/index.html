@@ -324,22 +324,18 @@
             display: flex; 
             gap: 24px; 
             overflow-x: auto; 
-            padding-bottom: 32px; 
+            padding-bottom: 32px;
             scroll-snap-type: x proximity;
             align-items: flex-start;
             cursor: grab;
         }
-        /* Safari/Flexbox fix for right padding */
+        /* Spacers allow cards to bleed all the way to the edge of the screen */
+        .phase-grid::before,
         .phase-grid::after {
             content: '';
             flex: 0 0 auto;
-            width: max(64px, calc((100vw - var(--max-width)) / 2 + 64px));
-        }
-        .phase-grid::before {
-            content: '';
-            flex: 0 0 auto;
-            width: max(64px, calc((100vw - var(--max-width)) / 2 + 64px));
-            margin-left: -24px; /* offset the column gap */
+            /* 50vw - (1280px / 2) + 64px (padding) - 24px (gap) = 40px total additive */
+            width: max(40px, calc(50vw - 640px + 40px));
         }
 
         .phase-grid:active {
@@ -528,10 +524,8 @@
             }
             .phase-grid::before,
             .phase-grid::after {
-                width: 24px;
-            }
-            .phase-grid::before {
-                margin-left: -16px; /* offset gap */
+                /* 24px container padding - 16px gap */
+                width: 8px;
             }
 
             .phase-card {
@@ -916,6 +910,20 @@
                 const walk = (x - startX) * 2; // scroll-fast
                 slider.scrollLeft = scrollLeft - walk;
             });
+
+            // Map vertical scroll wheel to horizontal scroll automatically
+            slider.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    const atLeft = slider.scrollLeft === 0 && e.deltaY < 0;
+                    // Using Math.ceil to prevent fractional pixel issues on high-DPI screens
+                    const atRight = Math.ceil(slider.scrollLeft + slider.clientWidth) >= slider.scrollWidth && e.deltaY > 0;
+
+                    if (!atLeft && !atRight) {
+                        e.preventDefault();
+                        slider.scrollLeft += e.deltaY;
+                    }
+                }
+            }, { passive: false });
         }
 
         // ── BOOTSTRAP ──
