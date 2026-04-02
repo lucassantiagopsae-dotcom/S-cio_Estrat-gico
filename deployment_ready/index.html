@@ -608,14 +608,26 @@
             width: 100%;
             background: var(--cinza);
             border-radius: 2px;
+            position: relative;
         }
 
-        .wpip.done .wpip-bar {
-            background: var(--verde-medio);
-        }
-
-        .wpip.current .wpip-bar {
+        .wpip-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
             background: var(--ouro);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .wpip.done .wpip-fill {
+            background: var(--verde-medio);
+            width: 100% !important;
+        }
+
+        .wpip.current .wpip-fill {
             box-shadow: 0 0 10px var(--ouro);
         }
 
@@ -1165,7 +1177,16 @@
                             <div class="week-strip">
                                 ${allWeeks.map(w => {
                     const wkState = (state.type === 'post' || (state.type === 'live' && state.week > w)) ? 'done' : (state.type === 'live' && state.week === w) ? 'current' : 'future';
-                    return `<div class="wpip ${wkState}"><div class="wpip-bar"></div><div class="wpip-label">S${w}</div></div>`;
+                    let fillWidth = 0;
+                    if (wkState === 'done') fillWidth = 100;
+                    else if (wkState === 'current') {
+                        const now = window.DEBUG_DATE || new Date();
+                        const wStart = getWeekRange(w).start;
+                        const passedDays = (now - wStart) / (1000 * 60 * 60 * 24);
+                        const clamped = Math.max(0, Math.min(7, passedDays));
+                        fillWidth = 10 + (clamped / 7) * 90;
+                    }
+                    return `<div class="wpip ${wkState}"><div class="wpip-bar"><div class="wpip-fill" style="width: ${fillWidth}%;"></div></div><div class="wpip-label">S${w}</div></div>`;
                 }).join('')}
                             </div>
                             <div class="sub-grid">${subsHTML}</div>
