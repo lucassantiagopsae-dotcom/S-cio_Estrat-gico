@@ -531,22 +531,19 @@
             z-index: 2;
         }
 
-        .phase-card.done::before { background: var(--verde); }
+        .phase-card.done::before { background: var(--verde-medio); }
 
         .phase-card.active::before {
             background: linear-gradient(to bottom, var(--ouro-claro), var(--ouro-escuro));
-            box-shadow: 2px 0 18px rgba(200,168,75,0.45);
-        }
-
-        .phase-card.done.active::before {
-            background: var(--verde-medio);
-            box-shadow: 2px 0 18px rgba(39,107,56,0.45);
+            box-shadow: 2px 0 10px rgba(200,168,75,0.3);
         }
 
         .phase-card:hover { border-color: rgba(200, 168, 75, 0.3); }
         .phase-card.done:hover { border-color: rgba(39, 107, 56, 0.6); }
         .phase-card.active { border-color: rgba(200, 168, 75, 0.5); }
-        .phase-card.done.active { border-color: rgba(39, 107, 56, 0.6); }
+        .phase-card.expanded { border-color: rgba(200, 168, 75, 0.6); }
+        .phase-card.expanded { border-color: rgba(200, 168, 75, 0.6); }
+        .phase-card.done.expanded { border-color: rgba(39, 107, 56, 0.6); }
 
         .phase-header-inner {
             display: flex;
@@ -565,11 +562,11 @@
             background: rgba(26, 92, 46, 0.25);
         }
 
-        .phase-card.active .phase-header-inner {
-            background: rgba(200, 168, 75, 0.03);
+        .phase-card.expanded .phase-header-inner {
+            background: rgba(200, 168, 75, 0.05);
         }
 
-        .phase-card.done.active .phase-header-inner {
+        .phase-card.done.expanded .phase-header-inner {
             background: rgba(26, 92, 46, 0.15);
         }
 
@@ -582,14 +579,14 @@
         }
 
         .phase-card.active .phase-num {
-            color: rgba(200, 168, 75, 0.2);
+            color: rgba(200, 168, 75, 0.45);
         }
 
         .phase-card.done .phase-num {
             color: rgba(39, 107, 56, 0.3);
         }
 
-        .phase-card.done.active .phase-num {
+        .phase-card.done.expanded .phase-num {
             color: rgba(39, 107, 56, 0.4);
         }
 
@@ -614,11 +611,14 @@
 
         .phase-card.active .phase-name {
             color: var(--ouro-claro);
+        }
+
+        .phase-card.expanded .phase-name {
             font-style: italic;
             font-weight: 400;
         }
 
-        .phase-card.done.active .phase-name {
+        .phase-card.done.expanded .phase-name {
             color: #4ADE80;
         }
 
@@ -679,11 +679,15 @@
         }
 
         .phase-card.active .phase-chevron {
+            color: var(--ouro);
+        }
+
+        .phase-card.expanded .phase-chevron {
             transform: rotate(90deg);
             color: var(--ouro);
         }
 
-        .phase-card.done.active .phase-chevron {
+        .phase-card.done.expanded .phase-chevron {
             transform: rotate(90deg);
             color: #4ADE80;
         }
@@ -696,7 +700,7 @@
             background: rgba(0, 0, 0, 0.2);
         }
 
-        .phase-card.active .phase-body {
+        .phase-card.expanded .phase-body {
             max-height: 2000px;
         }
 
@@ -1039,6 +1043,19 @@
                 padding: 0 24px 32px;
             }
 
+            .week-grid {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .week-item {
+                flex: none;
+                width: calc(25% - 8px); /* 4 per row */
+                min-width: 60px;
+                aspect-ratio: 1;
+            }
+
             .act-callout {
                 margin: 0 -24px;
                 padding: 13px 24px;
@@ -1323,8 +1340,8 @@
                 const card = document.createElement('div');
                 card.className = `phase-card reveal ${cardState}`;
                 card.onclick = () => {
-                    document.querySelectorAll('.phase-card').forEach(c => { if (c !== card) c.classList.remove('active') });
-                    card.classList.toggle('active');
+                    document.querySelectorAll('.phase-card').forEach(c => { if (c !== card) c.classList.remove('expanded') });
+                    card.classList.toggle('expanded');
                 };
 
                 // Subtopics HTML
